@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrgType {
+  TEAM
+  ACADEMY
+}
+
+model Organization {
+  id      String  @id
+  name    String
+  type    OrgType
+  city    String
+  founded Int
+  isDemo  Boolean @default(true)
+  players Player[]
+}
+
+// Raw inputs only. OVR and data confidence are computed in src/lib/rating.ts.
+model Player {
+  id            String       @id
+  name          String
+  nationality   String       @default("KZ")
+  ageCategory   String
+  position      String
+  city          String
+  dataSource    String
+  evidence      Json
+  attributes    Json
+  physical      Json
+  stats         Json
+  ratingHistory Json
+  coachRating   Int?
+  isDemo        Boolean      @default(true)
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime     @default(now())
+
+  @@index([position])
+  @@index([ageCategory])
+  @@index([city])
+}

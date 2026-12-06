@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: qht
+      POSTGRES_PASSWORD: qht
+      POSTGRES_DB: qht
+    ports: ["5432:5432"]
+    volumes: [qht-data:/var/lib/postgresql/data]
+volumes:
+  qht-data:

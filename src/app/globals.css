@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { @apply bg-navy-950 text-ice antialiased; font-family: 'Segoe UI', system-ui, sans-serif; }
