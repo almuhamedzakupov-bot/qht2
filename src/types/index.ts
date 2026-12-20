@@ -10,10 +10,8 @@ export type Attributes = Partial<Record<AttrKey, number | null>>;
 
 export interface Evidence { tests: boolean; coach: boolean; ai: boolean; matches: boolean }
 
-export interface PhysicalTests {
-  heightCm: number; weightKg: number; speedKmh: number; accelerationS: number;
-  agility: number; endurance: number; shotPowerKmh: number;
-}
+/** Every test is optional: a test that was not done is missing, never zero. */
+export type PhysicalTests = Partial<Record<'heightCm' | 'weightKg' | 'speedKmh' | 'accelerationS' | 'agility' | 'endurance' | 'shotPowerKmh', number | null>>;
 
 export interface SeasonStats {
   matches: number; goals?: number; assists?: number; plusMinus?: number; shots?: number;
@@ -27,6 +25,10 @@ export interface Player {
   city: string; orgId: string; attributes: Attributes; dataSource: DataSource; evidence: Evidence;
   physical: PhysicalTests; stats: SeasonStats; ratingHistory: RatingPoint[];
   coachRating: number | null; isDemo: boolean;
+  /** Account that owns this profile (the player themselves), if any. */
+  ownerId?: string | null;
+  /** Consent of the player or, if under 18, their parent/guardian, to hold and publish this profile. */
+  consentAt?: string | null; consentBy?: string | null;
 }
 
 export interface Organization { id: string; name: string; type: 'team' | 'academy'; city: string; founded: number; isDemo: boolean }

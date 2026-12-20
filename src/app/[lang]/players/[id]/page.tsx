@@ -26,7 +26,7 @@ export default async function PlayerPage({ params }: { params: { lang: string; i
   const style = ROLE_STYLE[roleOf(p.position)];
   const ph = p.physical, st = p.stats;
   const ranked = attrKeys(p.position).map((k) => [k, p.attributes[k]] as const).filter((x): x is readonly [typeof x[0], number] => typeof x[1] === 'number').sort((a, b) => b[1] - a[1]);
-  const phys: [Key, number][] = [['ph_height', ph.heightCm], ['ph_weight', ph.weightKg], ['ph_speed', ph.speedKmh], ['ph_accel', ph.accelerationS], ['ph_agility', ph.agility], ['ph_endurance', ph.endurance], ['ph_shot', ph.shotPowerKmh]];
+  const phys: [Key, number | null | undefined][] = [['ph_height', ph.heightCm], ['ph_weight', ph.weightKg], ['ph_speed', ph.speedKmh], ['ph_accel', ph.accelerationS], ['ph_agility', ph.agility], ['ph_endurance', ph.endurance], ['ph_shot', ph.shotPowerKmh]];
   const stats: [Key, string | number | undefined][] = p.position === 'G'
     ? [['st_matches', st.matches], ['st_savepct', st.savePct], ['st_gaa', st.gaa], ['st_shutouts', st.shutouts]]
     : [['st_matches', st.matches], ['st_goals', st.goals], ['st_assists', st.assists], ['st_points', (st.goals ?? 0) + (st.assists ?? 0)], ['st_pm', st.plusMinus], ['st_shots', st.shots]];
@@ -53,9 +53,9 @@ export default async function PlayerPage({ params }: { params: { lang: string; i
           {ev.map(([k, on]) => <div key={k} className={cn('text-sm', on ? 'text-ice' : 'text-mist/60')}>{on ? '✓' : '–'} {t(k)}</div>)}
         </Box>
         <Box title={t('technical_skills')}><AttributeBars player={p} /></Box>
-        <Box title={t('physical_tests')}>{phys.map(([k, v]) => <KV key={k} k={t(k)} v={v} />)}</Box>
+        <Box title={t('physical_tests')}>{phys.map(([k, v]) => <KV key={k} k={t(k)} v={v ?? '—'} />)}</Box>
         <Box title={t('game_stats')}>{stats.map(([k, v]) => <KV key={k} k={t(k)} v={v ?? '—'} />)}</Box>
-        <Box title={`${t('development')} · ${t('rating_history')}`}><RatingChart points={p.ratingHistory} /></Box>
+        <Box title={`${t('development')} · ${t('rating_history')}`}>{p.ratingHistory.length ? <RatingChart points={p.ratingHistory} /> : <p className="text-sm text-mist">{t('missing_data')}</p>}</Box>
         <Box title={t('scouting_eval')}>
           <p className="text-xs font-bold text-emerald-400">{t('strengths')}</p>
           {ranked.slice(0, 2).map(([k, v]) => <KV key={k} k={t(`attr_${k}` as Key)} v={v} />)}

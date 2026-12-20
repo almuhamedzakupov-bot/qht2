@@ -38,11 +38,40 @@ model Player {
   ratingHistory Json
   coachRating   Int?
   isDemo        Boolean      @default(true)
+  ownerId       String?
+  consentAt     DateTime?
+  consentBy     String?
   orgId         String
   org           Organization @relation(fields: [orgId], references: [id])
+  measurements  Measurement[]
   createdAt     DateTime     @default(now())
 
+  @@index([ownerId])
   @@index([position])
   @@index([ageCategory])
   @@index([city])
+}
+
+// One observation of one attribute. Never overwritten: history stays, src/lib/measurements.ts picks the value to show.
+model Measurement {
+  id         String   @id @default(cuid())
+  playerId   String
+  player     Player   @relation(fields: [playerId], references: [id])
+  attr       String
+  value      Int
+  source     String   // verified | coach | ai | unverified
+  observer   String?
+  measuredAt DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([playerId, attr])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  role         String   // admin | coach | scout | club | player
+  passwordHash String
+  createdAt    DateTime @default(now())
 }
