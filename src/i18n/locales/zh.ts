@@ -90,5 +90,16 @@ const zh: Partial<Dict> = {
   reg_submit: '创建档案',
   reg_no_consent: '请先确认同意。',
   reg_has_profile: '此账号已有球员档案。',
+  signup_title: '创建账号',
+  signup_text: '创建账号。教练和球探账号经管理员批准后可录入数据。',
+  signup_hint: '教练和球探账号需要管理员批准后才能录入数据；球员和俱乐部账号立即生效。',
+  signup_submit: '创建账号',
+  signup_have: '我已有账号',
+  auth_pending: '您的账号正在等待管理员批准，批准后即可录入数据。',
+  data_no_roster: '只能为您自己注册的球员录入数据，请先注册球员。',
+  admin_users: '账号',
+  admin_pending: '待批准',
+  admin_approve: '批准',
+  admin_revoke: '撤销',
 };
 export default zh;

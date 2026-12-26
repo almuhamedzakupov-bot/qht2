@@ -1,19 +1,19 @@
 'use server';
-import { canWrite, getSession } from '@/lib/auth';
+import { canEditPlayer, canWrite, getSession } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 import { repo } from '@/lib/repository';
 import { attrKeys } from '@/lib/rating';
 import { isValidValue, type Measurement } from '@/lib/measurements';
 import { aggregateStats, parseProtocolCsv } from '@/lib/importers/protocol';
-import type { DataSource } from '@/types';
+import type { DataSource, SeasonStats } from '@/types';
 
 export type Code = 'ok' | 'need_signin' | 'forbidden' | 'invalid' | 'no_player' | null;
 export interface FormState { code: Code; n?: number; skipped?: number; lines?: string }
 
-async function auth(): Promise<{ code: Code; name?: string }> {
+async function auth() {
   const s = await getSession();
-  if (!s) return { code: 'need_signin' };
-  return canWrite(s) ? { code: null, name: s.name } : { code: 'forbidden' };
+  if (!s) return { code: 'need_signin' as Code, s: null };
+  return { code: (canWrite(s) ? null : 'forbidden') as Code, s };
 }
 const SOURCES: DataSource[] = ['verified', 'coach', 'ai', 'unverified'];
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -23,7 +23,8 @@ export async function submitMeasurements(_: FormState, f: FormData): Promise<For
   if (who.code) return { code: who.code };
   const player = await repo.getPlayer(str(f, 'playerId'));
   if (!player) return { code: 'no_player' };
-  const source = str(f, 'source') as DataSource, date = str(f, 'date'), observer = who.name!; // author comes from the signed-in account, not from the form
+  if (!canEditPlayer(who.s, player)) return { code: 'forbidden' };
+  const source = str(f, 'source') as DataSource, date = str(f, 'date'), observer = who.s!.name; // author comes from the signed-in account, not from the form
   if (!SOURCES.includes(source) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { code: 'invalid' };
   const ms: Measurement[] = [];
   for (const attr of attrKeys(player.position)) {
@@ -46,7 +47,9 @@ export async function importProtocol(_: FormState, f: FormData): Promise<FormSta
   if (!(file instanceof File) || file.size === 0 || file.size > 1_000_000) return { code: 'invalid' };
   const { rows, errors } = parseProtocolCsv(await file.text());
   if (!rows.length) return { code: 'invalid', skipped: errors.length, lines: errors.slice(0, 5).map((e) => `${e.line}: ${e.message}`).join('\n') };
-  const n = await repo.saveStats(aggregateStats(rows));
+  const all = aggregateStats(rows), mine = new Map<string, SeasonStats>();
+  for (const p of await repo.listPlayers()) if (all.has(p.id) && canEditPlayer(who.s, p)) mine.set(p.id, all.get(p.id)!);
+  const n = await repo.saveStats(mine);
   revalidatePath('/', 'layout');
-  return { code: 'ok', n, skipped: errors.length, lines: errors.slice(0, 5).map((e) => `${e.line}: ${e.message}`).join('\n') };
+  return { code: 'ok', n, skipped: errors.length + (all.size - mine.size), lines: errors.slice(0, 5).map((e) => `${e.line}: ${e.message}`).join('\n') };
 }

@@ -66,7 +66,7 @@ export abstract class BaseRepository implements Repository {
       id: crypto.randomUUID(), name: i.name, nationality: 'KZ', ageCategory: i.ageCategory, position: i.position, city: org.city, orgId: org.id,
       attributes: {}, dataSource: 'unverified', evidence: { tests: false, coach: false, ai: false, matches: false },
       physical: {}, stats: { matches: 0 }, ratingHistory: [], coachRating: null, isDemo: false,
-      ownerId: i.ownerId, consentAt: new Date().toISOString(), consentBy: i.consentBy,
+      ownerId: i.ownerId, createdById: i.createdById, consentAt: new Date().toISOString(), consentBy: i.consentBy,
     };
     await this.persistPlayer(p);
     return p.id;

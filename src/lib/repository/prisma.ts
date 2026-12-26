@@ -24,7 +24,7 @@ export class PrismaRepository extends BaseRepository {
         id: r.id, name: r.name, nationality: r.nationality, ageCategory: r.ageCategory, position: r.position,
         city: r.city, orgId: r.orgId, attributes: r.attributes, dataSource: r.dataSource, evidence: r.evidence,
         physical: r.physical, stats: r.stats, ratingHistory: r.ratingHistory, coachRating: r.coachRating, isDemo: r.isDemo,
-        ownerId: r.ownerId, consentAt: r.consentAt ? r.consentAt.toISOString() : null, consentBy: r.consentBy,
+        ownerId: r.ownerId, createdById: r.createdById, consentAt: r.consentAt ? r.consentAt.toISOString() : null, consentBy: r.consentBy,
       })),
       orgs: orgs.map((o: any): Organization => ({
         id: o.id, name: o.name, type: o.type === 'TEAM' ? 'team' : 'academy', city: o.city, founded: o.founded, isDemo: o.isDemo,
@@ -34,8 +34,8 @@ export class PrismaRepository extends BaseRepository {
 
   protected async persistPlayer(p: Player) {
     const prisma = await db();
-    const { id, name, nationality, ageCategory, position, city, orgId, dataSource, ownerId, consentBy } = p;
-    await prisma.player.create({ data: { id, name, nationality, ageCategory, position, city, orgId, dataSource, ownerId, consentBy, consentAt: new Date(p.consentAt!), isDemo: false, evidence: p.evidence, attributes: p.attributes, physical: p.physical, stats: p.stats, ratingHistory: p.ratingHistory } });
+    const { id, name, nationality, ageCategory, position, city, orgId, dataSource, ownerId, createdById, consentBy } = p;
+    await prisma.player.create({ data: { id, name, nationality, ageCategory, position, city, orgId, dataSource, ownerId, createdById, consentBy, consentAt: new Date(p.consentAt!), isDemo: false, evidence: p.evidence, attributes: p.attributes, physical: p.physical, stats: p.stats, ratingHistory: p.ratingHistory } });
   }
 
   protected async persistMeasurements(ms: Measurement[]) {

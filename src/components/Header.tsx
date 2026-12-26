@@ -17,9 +17,9 @@ const ITEMS: { seg: string; key: Key }[] = [
 export function Header() {
   const { lang, t } = useT();
   const path = usePathname();
-  const [user, setUser] = useState<{ name: string; role: string } | null>(null);
+  const [user, setUser] = useState<{ name: string; role: string; approved: boolean } | null>(null);
   useEffect(() => { fetch('/api/session', { cache: 'no-store' }).then((r) => r.json()).then((d) => setUser(d.user)).catch(() => {}); }, [path]);
-  const items = [...ITEMS, ...(user && ['admin', 'coach', 'scout'].includes(user.role) ? [{ seg: 'data', key: 'nav_data' as Key }] : []), ...(user ? [{ seg: 'register', key: 'nav_register' as Key }] : []), ...(user?.role === 'admin' ? [{ seg: 'admin', key: 'nav_admin' as Key }] : [])];
+  const items = [...ITEMS, ...(user && user.approved && ['admin', 'coach', 'scout'].includes(user.role) ? [{ seg: 'data', key: 'nav_data' as Key }] : []), ...(user ? [{ seg: 'register', key: 'nav_register' as Key }] : []), ...(user?.role === 'admin' ? [{ seg: 'admin', key: 'nav_admin' as Key }] : [])];
   const active = (seg: string) => (seg === '' ? path === `/${lang}` : path.startsWith(`/${lang}/${seg}`));
 
   return (

@@ -27,6 +27,8 @@ export interface Player {
   coachRating: number | null; isDemo: boolean;
   /** Account that owns this profile (the player themselves), if any. */
   ownerId?: string | null;
+  /** Account that registered this profile (coach, scout, club or the player). */
+  createdById?: string | null;
   /** Consent of the player or, if under 18, their parent/guardian, to hold and publish this profile. */
   consentAt?: string | null; consentBy?: string | null;
 }

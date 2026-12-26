@@ -53,12 +53,21 @@ import { hashPassword, verifyPassword, signToken, readToken } from '../src/lib/t
 
 (async () => {
   const repo = new LocalRepository();
-  const id = await repo.createPlayer({ name: 'Test Player', ageCategory: 'U14', position: 'D', orgId: 'astana-frost', ownerId: 'u1', consentBy: 'Parent' });
-  assert.ok(id); assert.equal(await repo.createPlayer({ name: 'X', ageCategory: 'U14', position: 'D', orgId: 'nope', ownerId: null, consentBy: 'A' }), null);
+  const id = await repo.createPlayer({ name: 'Test Player', ageCategory: 'U14', position: 'D', orgId: 'astana-frost', ownerId: 'u1', createdById: 'c1', consentBy: 'Parent' });
+  assert.ok(id); assert.equal(await repo.createPlayer({ name: 'X', ageCategory: 'U14', position: 'D', orgId: 'nope', ownerId: null, createdById: 'c1', consentBy: 'A' }), null);
   const p = (await repo.getPlayer(id!))!;
   assert.equal(p.ovr, null, 'no data: no rating, not 0'); assert.equal(p.preliminary, true); assert.equal(p.isDemo, false); assert.equal(p.dataSource, 'unverified'); assert.ok(p.consentAt);
   assert.equal((await repo.findByOwner('u1'))!.id, id); assert.equal(await repo.findByOwner('u2'), null);
   await repo.saveMeasurements([{ playerId: id!, attr: 'defence', value: 66, source: 'coach', date: '2026-10-10' }]);
   assert.equal((await repo.getPlayer(id!))!.ovr, 66);
   console.log('registration tests passed');
+})();
+
+import { users } from '../src/lib/users';
+(async () => {
+  assert.ok(await users.create({ email: 'c@x.kz', name: 'C', role: 'coach', approved: false, passwordHash: 'x' }));
+  const c = (await users.byEmail('c@x.kz'))!; assert.equal(c.approved, false);
+  await users.setApproved(c.id, true); assert.equal((await users.byId(c.id))!.approved, true);
+  assert.equal((await users.list()).length >= 1, true);
+  console.log('approval tests passed');
 })();

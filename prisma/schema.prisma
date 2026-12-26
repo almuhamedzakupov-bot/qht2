@@ -39,6 +39,7 @@ model Player {
   coachRating   Int?
   isDemo        Boolean      @default(true)
   ownerId       String?
+  createdById   String?
   consentAt     DateTime?
   consentBy     String?
   orgId         String
@@ -47,6 +48,7 @@ model Player {
   createdAt     DateTime     @default(now())
 
   @@index([ownerId])
+  @@index([createdById])
   @@index([position])
   @@index([ageCategory])
   @@index([city])
@@ -72,6 +74,7 @@ model User {
   email        String   @unique
   name         String
   role         String   // admin | coach | scout | club | player
+  approved     Boolean  @default(false)
   passwordHash String
   createdAt    DateTime @default(now())
 }

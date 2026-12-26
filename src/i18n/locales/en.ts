@@ -89,5 +89,16 @@ const en = {
   reg_submit: 'Create profile',
   reg_no_consent: 'Please confirm consent first.',
   reg_has_profile: 'This account already has a player profile.',
+  signup_title: 'Create account',
+  signup_text: 'Create your account. Coach and scout accounts can enter data after the administrator approves them.',
+  signup_hint: 'Coach and scout accounts need administrator approval before they can enter data. Players and clubs are active at once.',
+  signup_submit: 'Create account',
+  signup_have: 'I already have an account',
+  auth_pending: 'Your account is waiting for administrator approval. You will be able to enter data after it.',
+  data_no_roster: 'You can enter data only for players you registered yourself. Register a player first.',
+  admin_users: 'Accounts',
+  admin_pending: 'Pending approval',
+  admin_approve: 'Approve',
+  admin_revoke: 'Revoke',
 };
 export default en;

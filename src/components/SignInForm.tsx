@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useFormState } from 'react-dom';
 import { useT } from '@/i18n/I18nProvider';
 import type { Key } from '@/i18n/dictionaries';
@@ -17,6 +18,7 @@ export function SignInForm() {
       <label className="block text-sm text-mist">{t('auth_password')}<input name="password" type="password" required autoComplete="current-password" className={input} /></label>
       <button className="rounded-xl bg-accent px-4 py-2 font-bold text-navy-950">{t('auth_submit')}</button>
       {s.code && <p className="text-sm text-amber-300" role="alert">{t(MSG[s.code])}</p>}
+      <p className="text-sm text-mist"><Link href={`/${lang}/signup`} className="text-accent underline">{t('signup_title')}</Link></p>
     </form>
   );
 }
