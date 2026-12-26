@@ -101,5 +101,9 @@ const kk: Partial<Dict> = {
   admin_pending: 'Бекітуді күтуде',
   admin_approve: 'Бекіту',
   admin_revoke: 'Қайтарып алу',
+  auth_no_account: 'Мұндай поштасы бар аккаунт жоқ. Алдымен аккаунт жасаңыз.',
+  acc_title: 'Менің аккаунтым',
+  acc_status: 'Мәртебесі',
+  acc_active: 'Белсенді',
 };
 export default kk;

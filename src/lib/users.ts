@@ -49,6 +49,8 @@ let booted = false;
 export async function bootstrapAdmin() {
   if (booted) return;
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase(), pw = process.env.ADMIN_PASSWORD;
-  if (email && pw && pw.length >= 10) await users.create({ email, name: 'Admin', role: 'admin', approved: true, passwordHash: await hashPassword(pw) });
-  booted = true;
+  try {
+    if (email && pw && pw.length >= 10) await users.create({ email, name: 'Admin', role: 'admin', approved: true, passwordHash: await hashPassword(pw) });
+    booted = true;
+  } catch (e) { console.error('bootstrapAdmin failed', e); } // never take the site down; retried on the next request
 }

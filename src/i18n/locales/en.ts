@@ -100,5 +100,9 @@ const en = {
   admin_pending: 'Pending approval',
   admin_approve: 'Approve',
   admin_revoke: 'Revoke',
+  auth_no_account: 'No account with this email. Create an account first.',
+  acc_title: 'My account',
+  acc_status: 'Status',
+  acc_active: 'Active',
 };
 export default en;

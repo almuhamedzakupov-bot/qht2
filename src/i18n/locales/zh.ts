@@ -101,5 +101,9 @@ const zh: Partial<Dict> = {
   admin_pending: '待批准',
   admin_approve: '批准',
   admin_revoke: '撤销',
+  auth_no_account: '没有使用此邮箱的账号，请先创建账号。',
+  acc_title: '我的账号',
+  acc_status: '状态',
+  acc_active: '已激活',
 };
 export default zh;

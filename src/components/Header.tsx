@@ -39,7 +39,7 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2">
           <LanguageSwitcher />
           {user ? (
-            <form action={signOut}><input type="hidden" name="lang" value={lang} /><button className="text-sm text-mist hover:text-ice">{user.name} · {t('auth_signout')}</button></form>
+            <div className="flex items-center gap-2 text-sm"><Link href={`/${lang}/account`} className="text-ice hover:underline">{user.name}</Link><form action={signOut}><input type="hidden" name="lang" value={lang} /><button className="text-mist hover:text-ice">{t('auth_signout')}</button></form></div>
           ) : (
             <Link href={`/${lang}/signin`} className="text-sm text-mist hover:text-ice">{t('nav_signin')}</Link>
           )}

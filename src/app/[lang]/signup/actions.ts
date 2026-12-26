@@ -26,5 +26,5 @@ export async function signUp(_: SignUpState, f: FormData): Promise<SignUpState> 
   recent.push(now);
   const u = await users.byEmail(email);
   if (u) startSession(u.id);
-  redirect(`/${isLocale(lang) ? lang : 'ru'}${approved ? '' : '/data'}`);
+  redirect(`/${isLocale(lang) ? lang : 'ru'}/account`);
 }

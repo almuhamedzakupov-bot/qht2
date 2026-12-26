@@ -101,5 +101,9 @@ const ru: Partial<Dict> = {
   admin_pending: 'Ждёт одобрения',
   admin_approve: 'Одобрить',
   admin_revoke: 'Отозвать',
+  auth_no_account: 'Аккаунта с такой почтой нет. Сначала создайте аккаунт.',
+  acc_title: 'Мой аккаунт',
+  acc_status: 'Статус',
+  acc_active: 'Активен',
 };
 export default ru;
