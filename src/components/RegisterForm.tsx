@@ -5,7 +5,7 @@ import type { Key } from '@/i18n/dictionaries';
 import { registerPlayer, type RegState } from '@/app/[lang]/register/actions';
 
 const input = 'w-full rounded-lg border border-line bg-navy-950 px-3 py-2';
-const MSG: Record<string, Key> = { need_signin: 'res_need_signin', invalid: 'res_invalid', no_consent: 'reg_no_consent', has_profile: 'reg_has_profile', no_org: 'res_invalid' };
+const MSG: Record<string, Key> = { need_signin: 'res_need_signin', forbidden: 'auth_forbidden', invalid: 'res_invalid', no_consent: 'reg_no_consent', has_profile: 'reg_has_profile', no_org: 'res_invalid' };
 
 export function RegisterForm({ orgs }: { orgs: { id: string; name: string; city: string }[] }) {
   const { t, lang } = useT();

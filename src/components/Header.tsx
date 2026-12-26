@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useSession } from './SessionProvider';
 import { signOut } from '@/app/[lang]/signin/actions';
 import { useT } from '@/i18n/I18nProvider';
 import type { Key } from '@/i18n/dictionaries';
@@ -10,16 +10,15 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 
 const ITEMS: { seg: string; key: Key }[] = [
-  { seg: '', key: 'nav_home' }, { seg: 'players', key: 'nav_players' }, { seg: 'scouting', key: 'nav_scouting' },
+  { seg: '', key: 'nav_home' }, { seg: 'players', key: 'nav_players' },
   { seg: 'teams', key: 'nav_teams' }, { seg: 'statistics', key: 'nav_stats' }, { seg: 'about', key: 'nav_about' },
 ];
 
 export function Header() {
   const { lang, t } = useT();
   const path = usePathname();
-  const [user, setUser] = useState<{ name: string; role: string; approved: boolean } | null>(null);
-  useEffect(() => { fetch('/api/session', { cache: 'no-store' }).then((r) => r.json()).then((d) => setUser(d.user)).catch(() => {}); }, [path]);
-  const items = [...ITEMS, ...(user && user.approved && ['admin', 'coach', 'scout'].includes(user.role) ? [{ seg: 'data', key: 'nav_data' as Key }] : []), ...(user ? [{ seg: 'register', key: 'nav_register' as Key }] : []), ...(user?.role === 'admin' ? [{ seg: 'admin', key: 'nav_admin' as Key }] : [])];
+  const { user, canScout, canWrite } = useSession();
+  const items = [...ITEMS.slice(0, 2), ...(canScout ? [{ seg: 'scouting', key: 'nav_scouting' as Key }] : []), ...ITEMS.slice(2), ...(canWrite ? [{ seg: 'register', key: 'nav_register' as Key }, { seg: 'data', key: 'nav_data' as Key }] : []), ...(user?.role === 'admin' ? [{ seg: 'admin', key: 'nav_admin' as Key }] : [])];
   const active = (seg: string) => (seg === '' ? path === `/${lang}` : path.startsWith(`/${lang}/${seg}`));
 
   return (

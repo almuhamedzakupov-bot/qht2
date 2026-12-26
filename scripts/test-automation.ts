@@ -71,3 +71,13 @@ import { users } from '../src/lib/users';
   assert.equal((await users.list()).length >= 1, true);
   console.log('approval tests passed');
 })();
+
+import { mayEnterData, mayScout } from '../src/lib/roles';
+(() => {
+  assert.equal(mayEnterData('coach', true), true); assert.equal(mayEnterData('coach', false), false);
+  for (const r of ['scout', 'player', 'club'] as const) assert.equal(mayEnterData(r, true), false, `${r} cannot enter data`);
+  assert.equal(mayScout('scout', true), true); assert.equal(mayScout('scout', false), false);
+  for (const r of ['coach', 'player', 'club'] as const) assert.equal(mayScout(r, true), false, `${r} cannot use scouting`);
+  assert.equal(mayEnterData('admin', false) && mayScout('admin', false), true);
+  console.log('role tests passed');
+})();

@@ -11,7 +11,7 @@ export default async function DataPage({ params }: { params: { lang: string } })
   const { t } = getT(params.lang as Locale);
   const s = await getSession();
   if (!s) redirect(`/${params.lang}/signin`);
-  if (!canWrite(s)) return <p className="text-amber-300">{t(s.role === 'coach' || s.role === 'scout' ? 'auth_pending' : 'auth_forbidden')}</p>;
+  if (!canWrite(s)) return <p className="text-amber-300">{t(s.role === 'coach' ? 'auth_pending' : 'auth_forbidden')}</p>;
   const players = (await repo.listPlayers()).filter((p) => canEditPlayer(s, p)).map((p) => ({ id: p.id, name: p.name, position: p.position, orgName: p.orgName }));
   return (
     <div>

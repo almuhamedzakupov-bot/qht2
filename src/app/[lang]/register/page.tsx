@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { Locale } from '@/i18n/config';
 import { getT } from '@/i18n/server';
-import { getSession } from '@/lib/auth';
+import { canWrite, getSession } from '@/lib/auth';
 import { repo } from '@/lib/repository';
 import { RegisterForm } from '@/components/RegisterForm';
 
@@ -12,7 +12,8 @@ export default async function RegisterPage({ params }: { params: { lang: string 
   const { t } = getT(params.lang as Locale);
   const s = await getSession();
   if (!s) redirect(`/${params.lang}/signin`);
-  const mine = s.role === 'player' ? await repo.findByOwner(s.id) : null;
+  if (!canWrite(s)) return <p className="text-amber-300">{t(s.role === 'coach' ? 'auth_pending' : 'auth_forbidden')}</p>;
+  const mine = null as { id: string; name: string } | null;
   const orgs = (await repo.listOrganizations()).map((o) => ({ id: o.id, name: o.name, city: o.city }));
   return (
     <div>

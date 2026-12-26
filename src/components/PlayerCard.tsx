@@ -7,10 +7,12 @@ import { cn, initials, ROLE_STYLE, roleOf } from '@/lib/utils';
 import { AttributeBars } from './AttributeBars';
 import { DemoBadge, StatusBadges } from './Badges';
 import { useScout } from './ScoutProvider';
+import { useSession } from './SessionProvider';
 
 export function PlayerCard({ player: p }: { player: PlayerView }) {
   const { t, lang } = useT();
   const scout = useScout();
+  const { canScout } = useSession();
   const style = ROLE_STYLE[roleOf(p.position)];
   const inCompare = scout.compare.includes(p.id);
   const inWatch = scout.watch.includes(p.id);
@@ -31,7 +33,7 @@ export function PlayerCard({ player: p }: { player: PlayerView }) {
         <div className="mb-3"><StatusBadges player={p} /></div>
         <AttributeBars player={p} />
       </Link>
-      <div className="mt-3 flex gap-2 text-xs">
+      {canScout && <div className="mt-3 flex gap-2 text-xs">
         <button onClick={() => scout.toggleCompare(p.id, p.position === 'G')}
           className={cn('rounded-lg border border-line px-3 py-1', inCompare ? 'bg-accent text-navy-950' : 'bg-navy-800')}>
           {inCompare ? t('in_compare') : t('compare')}
@@ -40,7 +42,7 @@ export function PlayerCard({ player: p }: { player: PlayerView }) {
           className={cn('rounded-lg border border-line px-3 py-1', inWatch ? 'bg-accent text-navy-950' : 'bg-navy-800')}>
           {inWatch ? t('in_watch') : t('watch')}
         </button>
-      </div>
+      </div>}
     </div>
   );
 }
